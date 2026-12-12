@@ -4,7 +4,7 @@
    The mirror is used only if it answers within 3 s with the expected size; otherwise the fallback.
    Without JavaScript, the page's <noscript> refresh goes to the fallback. */
 (function () {
-  var s = document.currentScript;
+  var s = document.currentScript || document.querySelector('script[data-mirror]');
   var mirror = s.getAttribute('data-mirror');
   var fallback = s.getAttribute('data-fallback');
   var size = s.getAttribute('data-size');
