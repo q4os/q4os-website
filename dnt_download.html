@@ -125,15 +125,15 @@
 
   <script type="text/javascript">
   //<![CDATA[
-    const currencySelect = document.getElementById("currency");
-    const amountInput = document.getElementById("amount");
-    const symbolSpan = document.getElementById("currencySymbol");
+    var currencySelect = document.getElementById("currency");
+    var amountInput = document.getElementById("amount");
+    var symbolSpan = document.getElementById("currencySymbol");
 
     function updateUI() {
-      const selectedOption = currencySelect.options[currencySelect.selectedIndex];
-      const symbol = selectedOption.getAttribute("data-symbol");
-      const currency = currencySelect.value;
-      const amount = parseFloat(amountInput.value);
+      var selectedOption = currencySelect.options[currencySelect.selectedIndex];
+      var symbol = selectedOption.getAttribute("data-symbol");
+      var currency = currencySelect.value;
+      var amount = parseFloat(amountInput.value);
       symbolSpan.textContent = symbol;
     }
     currencySelect.addEventListener("change", updateUI);
@@ -144,7 +144,7 @@
 
   <script type="text/javascript">
   //<![CDATA[
-    const TARGET_CONFIG = {
+    var TARGET_CONFIG = {
       "1": { redirect: "redirect01.html" },
       "2": { redirect: "redirect02.html" },
       "3": { redirect: "redirect03.html" },
@@ -169,19 +169,20 @@
     };
 
     // PARAM HANDLING
+    // ES3-safe (Trinity Konqueror has no URLSearchParams and no const)
     function getParameter(name) {
-      const params = new URLSearchParams(window.location.search);
-      return params.get(name);
+      var m = new RegExp("[?&]" + name + "=([^&#]*)").exec(window.location.search);
+      return m ? decodeURIComponent(m[1]) : null;
     }
 
-    const target = getParameter("target") || "1";
+    var target = getParameter("target") || "1";
 
     // fallback safety
-    const config = TARGET_CONFIG[target] || TARGET_CONFIG["1"];
+    var config = TARGET_CONFIG[target] || TARGET_CONFIG["1"];
 
     // build URLs
-    const redirectPage = config.redirect;
-    const cancelPage = "dnt_download.html?target=" + target;
+    var redirectPage = config.redirect;
+    var cancelPage = "dnt_download.html?target=" + target;
 
     // APPLY TO PAGE
     document.getElementById("returnUrl").value = "https://www.q4os.org/" + redirectPage;
