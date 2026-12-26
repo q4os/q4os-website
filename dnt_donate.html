@@ -18,19 +18,14 @@
   <link rel="stylesheet" type="text/css" href="style/narrow.css" media="(max-width: 899px)" />
 
   <style type="text/css">
-  table, td, th {
-/*     border: 1px solid black; */
-/*     border-collapse: collapse; */
-/*     text-align: center; */
-    margin-left: auto;
-    margin-right: auto;
-  }
-/*  table td {
-    text-align: center;
-    vertical-align: middle;
-    padding: 0px;
-    position: relative;
-  }*/
+  #content a.give, #content a.give:visited, #content input.give { display:inline-block; box-sizing:border-box; min-width:7.5em; margin:0 8px 10px 0; padding:9px 16px; border:1px solid #5B6782; background:#5B6782; color:#FFF; font:inherit; font-weight:bold; text-align:center; text-decoration:none; cursor:pointer }
+  #content a.give:hover, #content a.give:focus, #content input.give:hover, #content input.give:focus { background:#3F4A64; border-color:#3F4A64; color:#FFF }
+  #content a.plain, #content a.plain:visited { background:#FFF; color:#3F4A64 }
+  #column2 h2.give_head { margin:30px 0 12px 0; padding:0; border:0; font-size:120% }
+  #column2 p.give_note { margin:0 0 4px 0; padding:0; text-align:left }
+  select.give_sel, input.give_sel { height:38px; box-sizing:border-box; margin:0 8px 10px 0; padding:6px; font:inherit; vertical-align:top }
+  input.give_sel { width:5em }
+  form.give_form { margin:0; padding:0 }
   </style>
 
 </head>
@@ -60,141 +55,33 @@
 
       <div id="column2">
 <!-- **** INSERT PAGE CONTENT HERE **** -->
-        <h1>Donating to Q4OS</h1>
+        <h1>Support Q4OS</h1>
+        <p>Q4OS is free and funded by its users. If it serves you well, please consider a donation. Thank you.</p>
 
-<!--         <p>Great :) Your contribution will help us develop and improve Q4OS operating system. Feel free to choose from the options below.</p> -->
-        <p>Thank you for supporting Q4OS development, every donation matters :) Please select EUR or USD if your currency isn't listed.</p>
+        <h2 class="give_head">Donate once</h2>
+        <form class="give_form" method="post" action="https://www.paypal.com/donate">
+          <input class="give" type="submit" value="PayPal" title="Donation for Q4OS via PayPal" />
+          <select class="give_sel" name="hosted_button_id" title="PayPal currency">
+            <option value="HKKAK9EDA5MPA">US Dollar</option>
+            <option value="XBZ9TF9PBBHNC">Euro</option>
+            <option value="2QSQK3PG6VJDW">British Pound</option>
+          </select>
+        </form>
+        <a class="give" href="https://donate.stripe.com/cNiaER7Ao134e1ngPw4Ni08" title="Debit or credit card, Apple pay or Google pay via Stripe">Card, Apple pay, Google pay</a>
 
-        <div class="dnt_rows">
-          <div class="dnt_row">
+        <h2 class="give_head" id="monthly">Donate monthly</h2>
+        <a class="give" href="https://buy.stripe.com/6oUdR34ocfXY8H31UC4Ni0l">3 EUR</a><a class="give" href="https://buy.stripe.com/bJe28laMA3bc7CZar84Ni0m">5 EUR</a><a class="give" href="https://buy.stripe.com/eVq00d6wk7rs3mJ1UC4Ni0n">10 EUR</a>
+        <p class="give_note">By card. You can <a href="https://billing.stripe.com/p/login/6oUbIVg6U2780ax2YG4Ni00">cancel it</a> at any time.</p>
 
-            <div>
-              <div style="margin-top:0em; margin-bottom:0.6em"><b>Bank card</b> or <b>Apple</b>, <b>Google pay</b>:</div>
-              <div class="dnt_cell_1" style="display:flex; align-items:flex-start; gap:12px;">
-                <button type="button" class="dnt1-btn" onclick="goStripe()">
-                  <img class="colorize_hover"
-                      src="style/stripe_btn1.png"
-                      height="50"
-                      style="display:block;"
-                      alt="Donate with Stripe"
-                      title="Donate with Debit/Credit card, Apple pay or Google pay via Stripe" />
-                </button>
-              </div>
-            </div>
+        <h2 class="give_head">Other ways</h2>
+        <a class="give plain" href="https://liberapay.com/Q4OS/donate">Liberapay</a><a class="give plain" href="https://www.patreon.com/bePatron?u=47440913">Patreon</a><a class="give plain" href="dnt_crypto.html" title="Bitcoin, Ethereum, Dogecoin, Monero and others">Cryptocurrency</a>
+        <p class="give_note" style="margin-top:8px">Or scan the code with your phone to pay by card, Apple pay or Google pay:</p>
+        <img src="qr_codes/donate_stripe_qr.png" width="99" height="99" style="margin-top:8px" alt="QR code opening the Q4OS card donation page" />
 
-            <div>
-              <div style="margin-top:0em; margin-bottom:0.6em"><b>PayPal</b>:</div>
-              <!-- swdevelopment: https://www.paypal.com/donate/?hosted_button_id=EMZ39LECTE2XA
-                                                                                  XVEJU55HGJW8Y
-                                                                                  V2XNCTHXTB5JA
-                   jupiter4     : https://www.paypal.com/donate/?hosted_button_id=HKKAK9EDA5MPA
-                                                                                  XBZ9TF9PBBHNC
-                                                                                  2QSQK3PG6VJDW -->
-              <div class="dnt_cell_1">
-                <form method="post" action="https://www.paypal.com/donate">
-                  <div style="display:flex; align-items:flex-start; gap:12px;">
-                    <button type="submit" class="dnt1-btn">
-                      <img class="colorize_hover"
-                          src="style/paypal_btn1_clr.png"
-                          height="50"
-                          style="display:block;"
-                          title="Donation for Q4OS via PayPal. Jupiter4 directs your entire donation to Q4OS developers."
-                          alt="Donate with PayPal">
-                    </button>
-                    <select name="hosted_button_id" style="padding:6px;">
-                      <option value="HKKAK9EDA5MPA">
-                        $ USD
-                      </option>
-                      <option value="XBZ9TF9PBBHNC">
-                        € EUR
-                      </option>
-                      <option value="2QSQK3PG6VJDW">
-                        £ GBP
-                      </option>
-                    </select>
-                  </div>
-                </form>
-              </div>
-
-<!--
-              <form id="donateForm2" method="post" class="dnt_cell_1" style="display:flex; align-items:flex-start; gap:12px;" action="https://www.paypal.com/donate">
-                <input type="hidden" name="business" value="jupiter4@q4os.org" />
-                <input type="hidden" name="cmd" value="_donations" />
-                <input type="hidden" name="item_name" value="funding Q4OS development" />
-                <input type="hidden" name="no_shipping" value="1" />
-                <input type="hidden" id="returnUrl" name="return" value="https://www.q4os.org/dnt_donate.html" />
-                <input type="hidden" id="cancelUrl" name="cancel_return" value="https://www.q4os.org/dnt_donate.html" />
-                <input type="hidden" name="cbt" value="Continue to Download Q4OS >" />
-                <input type="hidden" name="cn" value="Thank you for your donation :) It has been passed on to the Q4OS developers." />
-                <button type="submit" class="dnt1-btn">
-                  <img class="colorize_hover"
-                      src="style/paypal_btn1_clr.png"
-                      height="50"
-                      style="display:block;"
-                      title="Donation for Q4OS via PayPal. Jupiter4 fund ensures your entire donation goes directly to Q4OS development."
-                      alt="Donate with PayPal">
-                </button>
-                <select id="currency" name="currency_code" class="donate-select">
-                  <option value="USD" data-symbol="$" selected="selected">USD&nbsp;&nbsp;&nbsp;&nbsp;US Dollar</option>
-                  <option value="EUR" data-symbol="€">EUR&nbsp;&nbsp;&nbsp;&nbsp;Euro</option>
-                  <option value="GBP" data-symbol="£">GBP&nbsp;&nbsp;&nbsp;&nbsp;British Pound</option>
-                  <option value="JPY" data-symbol="¥">JPY&nbsp;&nbsp;&nbsp;&nbsp;Japanese Yen</option>
-                  <option value="AUD" data-symbol="$">AUD&nbsp;&nbsp;&nbsp;&nbsp;Australian Dollar</option>
-                  <option value="CAD" data-symbol="$">CAD&nbsp;&nbsp;&nbsp;&nbsp;Canadian Dollar</option>
-                  <option value="RUB" data-symbol="₽">RUB&nbsp;&nbsp;&nbsp;&nbsp;Russian Ruble</option>
-                </select>
-              </form>
--->
-            </div>
-
-          </div>
-          <div class="dnt_row">
-            <div>
-              <div style="margin-top:0em; margin-bottom:0.6em"><b>Bitcoin</b>, <b>Ethereum</b> and others:</div>
-              <a style="border:none; display:block; width:max-content" class="colorize_hover" href="dnt_crypto.html" title="Donations through cryptocurrencies. Bitcoin, Ethereum and others">
-                <img src="style/crypto_logos/btc.png" height="38" style="margin-right: 8px" alt="Bitcoin" />
-                <img src="style/crypto_logos/eth.png" height="40" style="margin-right: 8px" alt="Ethereum" />
-                <img src="style/crypto_logos/dogecoinlogo.png" height="38" style="margin-right: 8px" alt="Dogecoin" />
-                <img src="style/crypto_logos/monerologo.png" height="38" style="margin-right: 8px" alt="Monero" />
-              </a>
-            </div>
-
-            <div>
-              <div style="margin-top:0em; margin-bottom:0.6em"><b>Liberapay</b>:</div>
-              <div><a style="border:none;" href="https://liberapay.com/Q4OS/donate"><img class="colorize_hover" src="style/liberapay.svg" height="40" alt="Donate via Liberapay" title="We appreciate micro-donations too :)" /></a></div>
-            </div>
-          </div>
-
-          <div class="dnt_row">
-            <div>
-              <div style="margin-top:0em; margin-bottom:0.6em"><b>Patreon</b>:</div><!--         <div style="margin-left: 3em"><a href="https://www.patreon.com/bePatron?u=47440913" class="btn">Become a Patron</a></div> -->
-              <div><a style="border:none;" href="https://www.patreon.com/bePatron?u=47440913"><img class="colorize_hover" src="style/patreon_btn1_clr.png" height="34" alt="Become a Patron" title="Support our work the Patreon way" /></a></div>
-            </div>
-            <div>
-              <div style="margin-top:0em; margin-bottom:0.6em">Donate from your <b>phone</b>:</div>
-              <!-- Encodes the same Stripe link the card button uses. Scanning opens it
-                   on the phone, where Apple pay and Google pay are offered by the phone
-                   itself. Deliberately not a link: it is meant to be scanned, not
-                   clicked. The code is cropped flush, with no white quiet zone baked in,
-                   so it starts at the same distance below its heading as every other
-                   option graphic does; the page background supplies the quiet zone a
-                   scanner needs. The image is 198px so 99px is an exact 2:1 downscale. -->
-              <div><img src="qr_codes/donate_stripe_qr.png" width="99" height="99" title="Scan to donate with Apple pay, Google pay or a card via Stripe" alt="QR code opening the Q4OS donation page" /></div>
-            </div>
-          </div>
-
-        </div>
-
-        <h5 style="margin-bottom:36px">We promise Q4OS will stay free forever for everyone :)</h5>
-
-        <h5>What is Jupiter4 ?</h5>
-        <p>Q4OS team has established non-profit Jupiter4 endowment fund to support Q4OS funding. The full amount of every donation goes directly to the Q4OS development team. Jupiter4 is a legally registered non-profit organization, created to ensure transparent funding and to make receiving donations fully compliant with legal requirements.</p>
-        <h5>Why should I give, how much ?</h5>
-        <p>Every single contribution truly matters. Open-source software doesn't run on magic. It runs on coffee, late-night coding sessions, and awesome humans like you. Q4OS is free of cost and doesn't generate any direct income, it's funded by sponsoring and donations. The donations we receive range from just one dollar to several hundred.<br>For people the important thing is to give something, and for us those contributions come together to create the steady support that allows us to keep working, improving, and growing this project month after month. Your contribution is greatly appreciated and helps us making sure Q4OS stays fast, lightweight, productive. We seriously couldn't do this without you.<br>If you love our work and are in a position to help, we would be deeply grateful for your donation. The money is used to finance the needs of the distribution, to pay for hosting, to purchase equipment and to fund the work of the people behind it.</p>
-<!--        <h5>What is the long-term plan regarding the funding of Q4OS ?</h5>
-        <p>We believe Q4OS can gather the momentum and the community necessary to fund itself entirely through donations, sponsoring and advertisement without the need to engage in commercial activities and without focusing our attention on anything else than improving the distribution itself.</p>-->
-<!--        <h5>Let us a message.</h5>
-        <p>Should we direct your donation to a specific subproject, development task or some specific purpose ? Do you want to tell use anything else ? You are welcome to indicate your e-mail address, so we can confirm your donation has been received and used according to the instructions.</p>-->
+        <h2 class="give_head">Where the money goes</h2>
+        <p>Q4OS is free of cost and doesn't generate any direct income. Donations pay for hosting, equipment and the work of the people behind it. Small amounts help too, we receive anything from one dollar to several hundred.</p>
+        <p>Donations are received by Jupiter4, a registered non-profit endowment fund established by the Q4OS team. The full amount goes to Q4OS development.</p>
+        <p>Q4OS will stay free for everyone forever.</p>
 
 <!-- **** PAGE CONTENT END **** -->
       </div> <!--id="column2"-->
@@ -207,15 +94,6 @@
 
   </div>
 
-  <script>
-  //<![CDATA[
-  function goStripe() {
-    // One link for every donor: the amount is theirs to type and Stripe shows
-    // it in their own currency, so there is no currency to pick here any more.
-    window.location.href = "https://donate.stripe.com/cNiaER7Ao134e1ngPw4Ni08";
-  }
-  //]]>
-  </script>
 
 </body>
 </html>
