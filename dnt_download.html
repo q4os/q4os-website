@@ -58,7 +58,7 @@
         <h1>Q4OS download</h1>
         <p>Q4OS is free and funded by its users. If you can, please support us with a donation.</p>
 
-        <form id="donateForm" class="give_form" action="https://www.paypal.com/cgi-bin/webscr" method="post">
+        <form id="donateForm" class="give_form" style="text-align:left" action="https://www.paypal.com/cgi-bin/webscr" method="post">
               <input type="hidden" name="business" value="jupiter4@q4os.org" />
               <input type="hidden" name="cmd" value="_donations" />
               <input type="hidden" name="item_name" value="funding Q4OS development" />
@@ -77,8 +77,8 @@
                   <option value="CAD" data-symbol="$">Canadian Dollar</option>
 <!--                   <option value="RUB" data-symbol="₽">Russian Ruble</option> -->
               </select>
-              <span id="currencySymbol" style="line-height:38px">$</span>
-              <input type="number" step="1" min="1" id="amount" name="amount" value="12" class="give_sel" title="PayPal amount" required />
+              <span style="white-space:nowrap"><span id="currencySymbol" style="line-height:38px">$</span>
+              <input type="number" step="1" min="1" id="amount" name="amount" value="12" class="give_sel" title="PayPal amount" required /></span>
         </form>
         <a class="give" href="https://donate.stripe.com/cNiaER7Ao134e1ngPw4Ni08" target="_blank" rel="noopener" title="Debit or credit card, Apple pay or Google pay via Stripe, in a new tab">Card, Apple pay, Google pay</a>
         <p class="give_note"><a href="dnt_donate.html" target="_blank" rel="noopener">Monthly and other ways to donate</a></p>
