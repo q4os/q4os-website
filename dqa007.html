@@ -46,7 +46,7 @@
 </head>
 
 <body>
-<p class="small-gray">Q4OS setup and using, Trinity desktop user manual, rev. 04/2026</p>
+<p class="small-gray">Q4OS setup and using, Trinity desktop user manual, rev. 01/2027</p>
 <hr>
 <h1 class="center"><a name="top">Q4OS setup and using</a></h1>
 <p class="center">Trinity desktop user manual</p>
@@ -123,7 +123,6 @@
 <h3><a name="printer.1">5.1. Hewlett-Packard printers and scanners</a></h3>
 <p>Install HP Linux printing and imaging system, satisfy dependencies and setup a printer in terminal:</p>
 <pre>$ sudo apt install hplip hplip-gui avahi-utils cups
-$ sudo apt install libcupsimage2-dev libdbus-1-dev libssl-dev libusb-1.0.0-dev python-dev
 $ sudo hp-setup</pre>
 <p>Some HP printers require a downloadable driver plug-in, the 'hp-setup' command will download and install the plug-in automatically.</p>
 <h3><a name="printer.2">5.2. Other printers</a></h3>
@@ -136,7 +135,7 @@ $ sudo hp-setup</pre>
 <p>Next add and configure printers, open Start menu -> Applications -> Settings -> Print system. You can find a valuable additional information at the <a href="https://wiki.debian.org/SystemPrinting">Debian wiki</a>.</p>
 <h3><a name="printer.3">5.3. Scanners</a></h3>
 <p>We recommend to use 'Kooka' application for scanning. Install required software and add any users who need access to the 'scanner' group:</p>
-<pre>$ sudo apt install libsane1 sane sane-utils xsane kooka-trinity
+<pre>$ sudo apt install libsane1 sane-utils xsane kooka-trinity
 $ sudo adduser your_user_name scanner</pre>
 <p>A user will need to log out and log back in to take effect of the new group. Check the scanner is now recognized:</p>
 <pre>$ scanimage -L
@@ -294,11 +293,11 @@ $ chqloc --setlocale de_DE.utf8</pre>
 <p>Run command in terminal to select system timezone:</p>
 <pre>$ sudo dpkg-reconfigure tzdata</pre>
 <h3><a name="tips.7">17.7. Root password</a></h3>
-<p>Root superuser password is disabled by default in Q4OS. Use "sudo" to issue commands as root. You can also manually enable and change the root password to be able to use root account directly:
+<p>Use "sudo" to issue commands as root, you don't need the root password for it. After the fast installation from the installation CD, the root password is disabled. After the classic installation, the live installation and the installation from Windows, it is the same as the password you chose for the first user during installation. It doesn't change when you change your user password later. You can set a new root password at any time:
 <pre>$ sudo passwd</pre>
 
 <br><hr>
-<p class="small-gray">Q4OS setup and using, Trinity desktop user manual, rev. 04/2026</p>
+<p class="small-gray">Q4OS setup and using, Trinity desktop user manual, rev. 01/2027</p>
 <br><br><br><br>
 
 <div><script type="text/javascript" src="ads.js"></script></div>

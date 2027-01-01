@@ -35,7 +35,7 @@
 
 <body>
 
-<p><font size="2" color="gray">Setup Q4OS on top of a Debian based distribution, administrator manual, rev. 12/2025</font></p>
+<p><font size="2" color="gray">Setup Q4OS on top of a Debian based distribution, administrator manual, rev. 01/2027</font></p>
 <hr>
 <h1 align=center><a name="top">Setup Q4OS on top of a Debian based distribution</a></h1>
 <p align=center>administrator manual</p>
@@ -50,17 +50,20 @@
 <p>As Q4OS supports ARM 64bit hardware architecture, this method is also very convenient for setting up Q4OS on ARM devices.</p>
 
 <br><h2><a name="qinst">2.   Q4OS setup</a></h2>
-<p>As introduced in the first chapter, perform a Debian based OS installation first, configure it accordingly. There is an interactive Q4OS installation script available from Q4OS downloads repository, it supports various Debian based operating systems. Simply download and run this script in terminal as 'root', see below, it will add Q4OS repositories and guide you throughout Q4OS setup process, please follow on-screen instructions.</p>
+<p>As introduced in the first chapter, perform a Debian based OS installation first, configure it accordingly. There is an interactive Q4OS installation script available from Q4OS downloads repository, it supports various Debian based operating systems. Simply download it and run it in terminal, see below, it will add Q4OS repositories and guide you throughout Q4OS setup process, please follow on-screen instructions.</p>
 <pre>$ wget https://q4os.org/downloads/q4os-setup.sh
-$ su
-# sh q4os-setup.sh</pre>
-<p>Please note, the setup process takes a while. Once completed, reboot and login into the fresh and clean Q4OS Desktop.</p>
+$ sudo sh q4os-setup.sh</pre>
+<p>If the 'wget' command is not found, download the <a href="https://q4os.org/downloads/q4os-setup.sh">q4os-setup.sh</a> file with your web browser, and open terminal in the folder where you saved it.</p>
+<p>Some Debian installations don't let your user run 'sudo'. In such a case run the script this way, and enter the 'root' password:</p>
+<pre>$ su -c "sh q4os-setup.sh"</pre>
+<p>Please note, the setup process takes a while. Once completed, restart the computer and login into the fresh and clean Q4OS Desktop:</p>
+<pre>$ systemctl reboot</pre>
 
 <br><h2><a name="posti">3.   After install steps</a></h2>
 <p>Now, it's the right time to install desired applications. The best and recommended way is to use Q4OS Desktop profiler and Software center, please read Q4OS <a href="documents.html">documentation</a>. Enjoy your new desktop and don't forget to involve yourself in the Q4OS <a href="https://www.q4os.org/forum/">community</a>.</p>
 
 <br><hr>
-<p><font size="2" color="gray">Setup Q4OS on top of a Debian based distribution, administrator manual, rev. 12/2025</font></p>
+<p><font size="2" color="gray">Setup Q4OS on top of a Debian based distribution, administrator manual, rev. 01/2027</font></p>
 <br><br><br><br>
 
 <div><script type="text/javascript" src="ads.js"></script></div>

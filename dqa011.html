@@ -35,7 +35,7 @@
 
 <body>
 
-<p><font size="2" color="gray">Q4OS Frequently asked questions, Trinity desktop user manual, rev. 10/2025</font></p>
+<p><font size="2" color="gray">Q4OS Frequently asked questions, Trinity desktop user manual, rev. 01/2027</font></p>
 <hr>
 <h1 align=center><a name="top">Q4OS Frequently asked questions</a></h1>
 <p align=center>Trinity desktop user manual</p>
@@ -56,6 +56,8 @@
  3.4. <a href="#system.4">How can I display current CPU temperature in the system panel ?</a><br>
  3.5. <a href="#system.5">I am behind a proxy, package manager based aplications don't work.</a><br>
  3.6. <a href="#system.6">I want to use recent Linux kernel, is it possible ?</a><br>
+ 3.7. <a href="#system.7">I forgot my password, how can I set a new one ?</a><br>
+ 3.8. <a href="#system.8">Can I ask an AI assistant for help with Q4OS ?</a><br>
  </span>
 4. <a href="#desktop">Desktop</a><br>
  <span class="tab2">
@@ -136,9 +138,38 @@ Acquire::ftp::proxy "ftp://myproxy.server.com:8080/";
 Acquire::https::proxy "https://myproxy.server.com:8080/";</pre>
 <p>Finally, reboot to make sure the changes take effect.</p>
 <h3><a name="system.6">3.6. I want to use recent Linux kernel, is it possible ?</a></h3>
-<p>We recommend to use reliable and deeply proven default Q4OS/Debian kernel, there isn't too much reasons for ordinary users to use newer kernel. Keep in mind, the latest kernels are not so secure as the rock stable and exhaustively tested default Debian kernel, however it could bring improvements and newer device drivers and support. If you prefer for some reasons the latest linux kernel, run the auto-installation script in terminal to easily install it from backports repository:</p>
+<p>We recommend to use reliable and deeply proven default Q4OS/Debian kernel, there isn't too much reasons for ordinary users to use newer kernel. Keep in mind, the latest kernels are not so secure as the rock stable and exhaustively tested default Debian kernel, however it could bring improvements and newer device drivers and support. If you prefer for some reasons the latest linux kernel, you can install it from the Debian backports repository. You need to add this repository to your system, see the <a href="https://backports.debian.org/Instructions/">Debian instructions</a>. Then run the auto-installation script in terminal:</p>
 <pre>$ qinst-kernel-bpo</pre>
 <p> The old good default kernel will not be uninstalled, so you can anytime choose and boot it from the grub boot menu, if you will fall into any issues.</p>
+<h3><a name="system.7">3.7. I forgot my password, how can I set a new one ?</a></h3>
+<p>You can set a new password from the boot menu. Your files and settings stay as they are. If your disk is encrypted, you still need the disk passphrase.</p>
+<p>The keyboard works as a US one during steps 3 to 6, whatever layout you normally use. The '=' key is to the left of Backspace, the '/' key is to the left of the right Shift. Some letters can be swapped too, so check on the screen what you have typed.</p>
+<p>1) Restart the computer. When the blue boot menu appears, press the Down arrow and then the Up arrow. This stops the countdown, you have about 4 seconds for it. The first line, 'Q4OS', has to be selected.<br>
+2) Press the 'e' key. A text with the boot commands appears.<br>
+3) Use the Down arrow to go to the line that begins with 'linux', and press the End key. The line is long and continues on the next rows, End takes you to its real end. Type a space and then:</p>
+<pre>rw init=/bin/bash</pre>
+<p>4) Press F10. The computer starts into a black screen with a command line that ends with '#'. Messages about 'terminal process group' and 'no job control' are normal here.<br>
+5) If you don't remember your user name, list the users:</p>
+<pre># ls /home</pre>
+<p>6) Set a new password, replace 'your_user_name' with your own user name. You will be asked for the password twice, nothing is shown while you type. Choose a simple temporary one, for example 'hello', its letters are in the same place on most keyboards:</p>
+<pre># passwd your_user_name</pre>
+<p>The answer has to be 'password updated successfully'. Restart the computer:</p>
+<pre># reboot -f</pre>
+<p>7) Log in with the temporary password, open terminal and set a proper one:</p>
+<pre>$ passwd</pre>
+<p>The change made in step 3 applies to that one start only, there is nothing to put back.</p>
+<h3><a name="system.8">3.8. Can I ask an AI assistant for help with Q4OS ?</a></h3>
+<p>Yes, and it can save you time. You don't need to install anything, any assistant that runs in a web browser will do. But they don't know much about Q4OS and Trinity, so they like to answer for Ubuntu or for another desktop. Tell them what you have, you can copy this and change it to match your system:</p>
+<pre>I use Q4OS 6, it is based on Debian 13. My desktop is Trinity.
+Use apt and Debian packages, no Ubuntu PPAs and no snaps.
+Explain what each command does.</pre>
+<p>Q4OS 5 is based on Debian 12. If you use the Plasma desktop, write Plasma instead of Trinity.</p>
+<p>Then describe what you did, what you expected and what happened instead. Copy the exact error message, not just 'it doesn't work'.</p>
+<p>Assistants make mistakes, and they sound just as sure when they are wrong. So please:<br>
+- Don't run a command you don't understand, above all if it begins with 'sudo'. Ask what it does and how to undo it.<br>
+- Back up your files before any bigger change.<br>
+- Never paste passwords or private documents into the chat.</p>
+<p>If the advice doesn't work, don't keep trying one command after another, it can make things worse. Ask in our <a href="https://www.q4os.org/forum/">forum</a>, and write there what you have already tried.</p>
 
 <br><h2><a name="desktop">4.   Desktop</a></h2>
 <h3><a name="desktop.1">4.1. How to set up multiple virtual desktops in Q4OS ?</a></h3>
@@ -197,16 +228,15 @@ You can then set up a couple ways of switching desktops:<br>
 <!--<h3><a name="applis.1">5.1. Can I install Google Earth ?</a></h3>
 <p>Yes, we have added Google Earth installer into the testing repository, please download installer from <a href="https://sourceforge.net/projects/q4os/files/apps_experimental/">Q4OS testing repository</a>.</p>-->
 <h3><a name="applis.1">5.1. How can I setup 'Conky' transparency ?</a></h3>
-<p>You have to have Q4OS/Trinity desktop effects enabled, it can be setup via Welcome screen or Control Panel. Edit the '/etc/conky/conky.conf' file and add lines:</p>
-<pre>own_window yes
-own_window_hints undecorated,below,sticky,skip_taskbar,skip_pager
-own_window_argb_visual
-own_window_argb_value 0</pre>
-<p>Comment out line:</p>
-<pre>#own_window_type desktop</pre>
+<p>You have to have Q4OS/Trinity desktop effects enabled, it can be setup via Welcome screen or Control Panel. Install Conky, if you don't have it yet:</p>
+<pre>$ sudo apt install conky-all</pre>
+<p>Open the '/etc/conky/conky.conf' file as root in a text editor and find the line that begins with 'own_window_hints'. Add these two lines below it, including the commas at the end:</p>
+<pre>    own_window_argb_visual = true,
+    own_window_argb_value = 0,</pre>
+<p>Save the file and start Conky again.</p>
 
 <br><hr>
-<p><font size="2" color="gray">Q4OS Frequently asked questions, Trinity desktop user manual, rev. 10/2025</font></p>
+<p><font size="2" color="gray">Q4OS Frequently asked questions, Trinity desktop user manual, rev. 01/2027</font></p>
 <br><br><br><br>
 
 <div><script type="text/javascript" src="ads.js"></script></div>
