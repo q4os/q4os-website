@@ -1,0 +1,81 @@
+<html>
+<head>
+ <title>Q4OS on Raspberry Pi</title>
+ <font face="Arial, Liberation Sans, sans-serif">
+ <style>
+  h1 {
+   font-size: 17pt;
+  }
+  h2 {
+   font-size: 14pt;
+  }
+  h3 {
+   font-size: 12pt;
+  }
+  pre {
+   padding-top: 10px;
+   padding-bottom: 10px;
+   padding-right: 10px;
+   padding-left: 10px;
+   border: 1px dashed gray;
+   font-size: 11pt;
+   font-family: "monospace";
+  }
+  .tab1 {
+   position: relative;
+   left: 5px;
+   line-height: 135%;
+  }
+  .tab2 {
+   position: relative;
+   left: 1em;
+  }
+ </style>
+</head>
+
+<body>
+
+<p><font size="2" color="gray">Q4OS on Raspberry Pi, administrator manual, rev. 12/2025</font></p>
+<hr>
+<h1 align=center><a name="top">Q4OS on Raspberry Pi</a></h1>
+<p align=center>administrator manual</p>
+<!--<span class="tab1">
+1. <a href="#intro">Introduction</a><br>
+2. <a href="#instl">Installation</a><br>
+3. <a href="#posti">After install steps</a><br>
+</span><br>-->
+
+<br><h2><a name="intro">1.   Introduction</a></h2>
+<p>This guide covers the dedicated port of Q4OS for Raspberry Pi. Q4OS Raspberry Pi port is a free operating system based on <a href="https://www.raspberrypi.com/software/operating-systems/">Raspberry Pi OS</a> distribution, optimized for the <a href="https://www.raspberrypi.org">Raspberry Pi family</a> hardware</p>
+<p>If you want to install Q4OS on ARM hardware other than Raspberry Pi, we recommend you to follow <a href="https://www.q4os.org/forum/viewtopic.php?id=5840">Q4OS on ARM</a> instructions.</p>
+
+<br><h2><a name="instl">2.   Installation</a></h2>
+<p>You need to install Q4OS operating system image on your own SD card, so prepare a computer with a SD card writer to install the image. The preferred way for Windows and Q4OS users is to use <a href="https://www.q4os.org/forum/viewtopic.php?id=4444">Q4OS imager</a>.</p>
+<p>Optionally create the bootable SD card manually. Q4OS RPi images are available for download from the <a href="https://sourceforge.net/projects/q4os/files/unofficial/">Unofficial repository</a>. After downloading the compressed file, uncompress it to get the .img image file for writing to your SD card. With the image file you need to use an image writing tool to install it on your SD card.<!-- Check the detailed <a href="https://daitrying.com/tutorials/q4os-on-raspberry-pi/">external guide</a>.--></p>
+
+<!--The easiest way to get the Q4OS RPi system is to buy preinstalled SD card in our <a href="https://www.q4os.org/shop/">e-shop</a>, otherwise -->
+
+<br><h2><a name="getstart">3.   Getting started</a></h2>
+<p>Predefined login credentials are as follows:</p>
+<pre>username: pi
+password: raspberry</pre>
+<p>See the official <a href="https://www.raspberrypi.com/documentation/computers/getting-started.html">Raspberry Pi guide</a>. We would also recommend for all to come across the official Raspberry Pi <a href="https://www.raspberrypi.org/documentation/">documentation</a>.<!-- If you want to operate your Pi headless, please follow a detailed external guide <a href="https://daitrying.com/tutorials/q4os-on-raspberry-pi/">Install Q4OS on Raspberry Pi</a>.--></p>
+<p>Enjoy your Pi and don't forget to join the Raspberry Pi <a href="https://www.raspberrypi.org/forums">community</a> and <a href="https://www.q4os.org/forum/">Q4OS forum</a>.</p>
+
+<!--<br><h2><a name="posti">3.   After install steps</a></h2>
+<p>First of all, you need to expand filesystem partition to fill entire space of your SD card. Login as predefined user 'pi' with 'raspberry' password, run 'raspi-config' tool in terminal immediately after the first login, and proceed the 'Expand root partition to fill SD card' option:</p>
+<p>You need to initialize wireless networking for network manager to be able to operate properly after the first boot, if you have a WiFi device available. Run "raspi-config" tool in terminal, select "2 Network Options" > "N2 Wi-Fi", and proceed configuration steps to set-up wireless networking for your location.</p>
+<pre>$ sudo raspi-config
+select > 2 Network Options > N2 Wi-Fi > proceed configuration</pre>
+<p>Reboot your Pi and get a fresh updates for Q4OS to be up to date and ready to use:</p>
+<pre>$ sudo apt update
+$ sudo apt dist-upgrade</pre>
+<p>We would also recommend for all to come across the official Raspberry Pi <a href="https://www.raspberrypi.org/documentation/">documentation</a>. That's all, enjoy your Pi and don't forget to join the Raspberry Pi <a href="https://www.raspberrypi.org/forums">community</a> and <a href="https://www.q4os.org/forum/">Q4OS forum</a>.</p>-->
+
+<br><hr>
+<p><font size="2" color="gray">Q4OS on Raspberry Pi, administrator manual, rev. 12/2025</font></p>
+<br><br><br><br>
+
+<div><script type="text/javascript" src="ads.js"></script></div>
+</body>
+</html>

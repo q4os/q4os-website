@@ -1,0 +1,167 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <title>Q4OS download</title>
+  <meta name="description" content="Support Q4OS development with a donation before your Q4OS download." />
+  <meta charset="utf-8">
+
+  <link rel="stylesheet" type="text/css" href="style/q4os.css" />
+  <link rel="stylesheet" type="text/css" href="style/q4os-phone.css" media="(max-width: 899px)" />
+
+  <link rel="shortcut icon" type="image/png" href="style/favicon.png"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+
+  <style type="text/css">
+  main a.give, main a.give:visited, main input.give { display:inline-block; box-sizing:border-box; min-width:7.5em; margin:0 8px 10px 0; padding:9px 16px; border:1px solid #5B6782; background:#5B6782; color:#FFF; font:inherit; font-weight:bold; text-align:center; text-decoration:none; cursor:pointer }
+  main a.give:hover, main a.give:focus, main input.give:hover, main input.give:focus { background:#3F4A64; border-color:#3F4A64; color:#FFF }
+  main a.plain, main a.plain:visited { background:#FFF; color:#3F4A64 }
+  main h2.give_head { margin:30px 0 12px 0; padding:0; border:0; font-size:120% }
+  main p.give_note { margin:0 0 4px 0; padding:0; text-align:left }
+  select.give_sel, input.give_sel { height:38px; box-sizing:border-box; margin:0 8px 10px 0; padding:6px; font:inherit; vertical-align:top }
+  input.give_sel { width:5em }
+  form.give_form { margin:0; padding:0 }
+  </style>
+
+</head>
+
+<body>
+<div class="sheet">
+
+<nav class="quick" aria-label="Short links">
+  <a href="dnt_donate.html" title="Help us develop the perfect system for everyday use">Donate ♥</a> | <a href="https://www.q4os.org/forum/" title="Get community support you may need">Forum</a> | <a href="blog.html" title="The official Q4OS blog and news">News</a> | <a href="shop/" title="Q4OS e-shop">Shop</a> | <a href="contact.html" title="About us, contact">About</a>
+</nav>
+
+<header>
+  <h1><span class="hidden_text">Q4OS</span></h1>
+  <nav class="tabs" aria-label="Main pages">
+    <a href="index.html">Home</a>
+    <a href="downloads1.html">Downloads</a>
+    <a href="documents.html">Documents</a>
+    <a href="business.html">Business</a>
+    <a href="developer.html">Developers</a>
+  </nav>
+</header>
+
+<div class="page">
+<main>
+        <h1>Q4OS download</h1>
+        <p>Q4OS is free and funded by its users. If you can, please support us with a donation.</p>
+
+        <form id="donateForm" class="give_form" style="text-align:left" action="https://www.paypal.com/cgi-bin/webscr" method="post">
+              <input type="hidden" name="business" value="jupiter4@q4os.org" />
+              <input type="hidden" name="cmd" value="_donations" />
+              <input type="hidden" name="item_name" value="funding Q4OS development" />
+              <input type="hidden" name="no_shipping" value="1" />
+              <input type="hidden" id="returnUrl" name="return" value="" />
+              <input type="hidden" id="cancelUrl" name="cancel_return" value="" />
+              <input type="hidden" name="cbt" value="Continue to Download Q4OS >" />
+              <input type="hidden" name="cn" value="Thank you for your donation :) It has been passed on to the Q4OS developers." />
+              <input class="give" type="submit" value="PayPal" title="Donation for Q4OS via PayPal" />
+              <select id="currency" name="currency_code" class="give_sel" title="PayPal currency">
+                  <option value="USD" data-symbol="$" selected="selected">US Dollar</option>
+                  <option value="EUR" data-symbol="€">Euro</option>
+                  <option value="GBP" data-symbol="£">British Pound</option>
+                  <option value="JPY" data-symbol="¥">Japanese Yen</option>
+                  <option value="AUD" data-symbol="$">Australian Dollar</option>
+                  <option value="CAD" data-symbol="$">Canadian Dollar</option>
+<!--                   <option value="RUB" data-symbol="₽">Russian Ruble</option> -->
+              </select>
+              <span style="white-space:nowrap"><span id="currencySymbol" style="line-height:38px">$</span>
+              <input type="number" step="1" min="1" id="amount" name="amount" value="12" class="give_sel" title="PayPal amount" required /></span>
+        </form>
+        <a class="give" href="https://donate.stripe.com/cNiaER7Ao134e1ngPw4Ni08" target="_blank" rel="noopener" title="Debit or credit card, Apple pay or Google pay via Stripe, in a new tab">Card, Apple pay, Google pay</a>
+        <p class="give_note"><a href="dnt_donate.html" target="_blank" rel="noopener">Other ways to donate</a></p>
+
+        <p style="margin-top:26px"><a id="skipLink" class="give plain" href="https://sourceforge.net/projects/q4os/files/">Continue to the download</a></p>
+
+        <h2 class="give_head">Where the money goes</h2>
+        <p>Q4OS will stay free for everyone forever. Donations pay for hosting, equipment and the work of the people behind it. Small amounts help too, we receive anything from one dollar to several hundred.</p>
+        <p>Donations are received by Jupiter4, a registered non-profit fund established by the Q4OS team. Everything we receive goes to Q4OS development.</p>
+
+</main>
+</div>
+
+<footer>
+  <a href="contact.html">copyright &copy; 2026 Jupiter4 endowment fund</a>
+</footer>
+
+</div>
+<div><script type="text/javascript">
+  //<![CDATA[
+    var currencySelect = document.getElementById("currency");
+    var amountInput = document.getElementById("amount");
+    var symbolSpan = document.getElementById("currencySymbol");
+
+    function updateUI() {
+      var selectedOption = currencySelect.options[currencySelect.selectedIndex];
+      var symbol = selectedOption.getAttribute("data-symbol");
+      var currency = currencySelect.value;
+      var amount = parseFloat(amountInput.value);
+      symbolSpan.textContent = symbol;
+    }
+    // suggested amount: 2000 for Yen, else 12; an amount typed by the visitor is kept
+    function suggestAmount() {
+      if (amountInput.value === "12" || amountInput.value === "2000") {
+        amountInput.value = currencySelect.value === "JPY" ? "2000" : "12";
+      }
+      updateUI();
+    }
+    currencySelect.addEventListener("change", suggestAmount);
+    amountInput.addEventListener("input", updateUI);
+    updateUI();
+  //]]>
+  </script>
+
+  <script type="text/javascript">
+  //<![CDATA[
+    var TARGET_CONFIG = {
+      "1": { redirect: "redirect01.html" },
+      "2": { redirect: "redirect02.html" },
+      "3": { redirect: "redirect03.html" },
+      "4": { redirect: "redirect04.html" },
+//       "5": { redirect: "redirect05.html" },
+//       "6": { redirect: "redirect06.html" },
+      "7": { redirect: "redirect07.html" },
+      "8": { redirect: "redirect08.html" },
+      "9": { redirect: "redirect09.html" },
+      "10": { redirect: "redirect10.html" },
+//       "11": { redirect: "redirect11.html" },
+//       "12": { redirect: "redirect12.html" },
+//       "13": { redirect: "redirect13.html" },
+//       "14": { redirect: "redirect14.html" },
+//       "15": { redirect: "redirect15.html" },
+//       "16": { redirect: "redirect16.html" },
+//       "17": { redirect: "redirect17.html" },
+//       "18": { redirect: "redirect18.html" },
+//       "19": { redirect: "redirect19.html" },
+//       "20": { redirect: "redirect20.html" },
+      "21": { redirect: "redirect21.html" }
+    };
+
+    // PARAM HANDLING
+    // ES3-safe (Trinity Konqueror has no URLSearchParams and no const)
+    function getParameter(name) {
+      var m = new RegExp("[?&]" + name + "=([^&#]*)").exec(window.location.search);
+      return m ? decodeURIComponent(m[1]) : null;
+    }
+
+    var target = getParameter("target") || "1";
+
+    // fallback safety
+    var config = TARGET_CONFIG[target] || TARGET_CONFIG["1"];
+
+    // build URLs
+    var redirectPage = config.redirect;
+    var cancelPage = "dnt_download.html?target=" + target;
+
+    // APPLY TO PAGE
+    document.getElementById("returnUrl").value = "https://www.q4os.org/" + redirectPage;
+    document.getElementById("cancelUrl").value = "https://www.q4os.org/" + cancelPage;
+    document.getElementById("skipLink").href = redirectPage;
+  //]]>
+  </script>
+
+<div><script type="text/javascript" src="ads.js"></script></div>
+</body>
+</html>

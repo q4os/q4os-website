@@ -1,0 +1,381 @@
+/* Look of www.q4os.org. Phones and small tablets: q4os-phone.css is loaded on top of this file.
+
+   nav.quick            bar with the short links at the top
+   header, nav.tabs     banner and the tabs of the main pages on its lower edge; the open page has class="here"
+   div.page             main = text of the page, aside = boxes on the right, one section each
+   footer
+
+   Colours: #5B6782 bars, #5F74C7 lines and pointed links, #5468BE titles, #303E9F open tab and subtitles */
+
+body {
+  color: #000;
+  background: url(background.jpg);
+  font: 90% arial, sans-serif;
+}
+
+.sheet {
+  width: 900px;
+  margin: auto;
+  border: 1px solid #5F74C7;
+  background: #FFF;
+}
+
+a {
+  text-decoration: none;
+}
+
+/* keyboard focus; black is readable on the page and on the bars */
+a:focus-visible {
+  outline: 2px solid #000;
+}
+
+/* bars at the top and at the bottom */
+.quick, footer {
+  padding: 8px 21px 4px;
+  line-height: 16px;
+  color: #FFF;
+  background: #5B6782;
+}
+
+.quick {
+  text-align: right;
+}
+
+footer {
+  padding-left: 19px;
+  border-top: 2px solid #5F74C7;
+  text-align: center;
+}
+
+.quick a, footer a {
+  padding: 4px;
+  color: inherit;
+}
+
+.quick a:hover, footer a:hover, .tabs a:hover {
+  background: #5F74C7;
+}
+
+/* banner with the tabs */
+header {
+  display: flex;
+  align-items: flex-end;
+  height: 200px;
+  border: solid #5F74C7;
+  border-width: 2px 0 5px;
+  background: url(banner.jpg) center;
+}
+
+.tabs {
+  display: flex;
+  margin-bottom: -5px;
+}
+
+.tabs a {
+  margin-right: 5px;
+  padding: 0 19px 2px;
+  line-height: 28px;
+  color: #FFF;
+  background: #5B6782;
+  border-bottom: 1px solid #5F74C7;
+}
+
+.tabs .here {
+  background: #303E9F;
+  border-color: #FFF;
+}
+
+/* for screen readers and search engines only; no clip: rect(), csstidy 1.4 breaks it */
+.hidden_text {
+  position: absolute;
+  left: -10000px;
+}
+
+/* text on the left, boxes on the right */
+.page {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+}
+
+main {
+  width: 630px;
+  padding: 2px 0 15px 19px;
+  text-align: justify;
+}
+
+aside {
+  width: 186px;
+  padding: 41px 27px 15px 0;
+}
+
+/* titles */
+h1, h2, h3, h4, h5 {
+  margin: 0;
+  font: 100% 'lucida sans unicode', arial, sans-serif;
+  color: #303E9F;
+}
+
+h1, aside h2 {
+  font-size: 150%;
+  color: #5468BE;
+}
+
+h1 {
+  margin-bottom: 12px;
+  padding: 16px 0 5px;
+  border-bottom: 1px solid #787878;
+}
+
+h2, h3 {
+  padding-bottom: 4px;
+}
+
+h4, h5 {
+  padding-top: 15px;
+  font-weight: bold;
+  color: #5D5D5D;
+}
+
+h4 {
+  margin-bottom: 3px;
+  font-size: 110%;
+}
+
+h5 {
+  margin-bottom: 10px;
+}
+
+/* text */
+main p {
+  padding-bottom: 16px;
+  line-height: 1.7;
+}
+
+main a {
+  padding-bottom: 2px;
+  color: #000;
+  border-bottom: 1px dashed #D5D2D6;
+}
+
+main a:hover {
+  color: #5F74C7;
+  border-bottom: 1px solid #5F74C7;
+}
+
+main ul, main ol {
+  margin: 8px 0 0;
+  padding-left: 16px;
+  list-style-type: square;
+}
+
+main ol {
+  padding-left: 24px;
+  list-style-type: decimal;
+}
+
+main li {
+  margin-bottom: 11px;
+}
+
+/* screenshot and text side by side on the home page */
+.feat_left {
+  float: left;
+  width: 280px;
+}
+
+.feat_right {
+  float: right;
+  width: 300px;
+}
+
+/* boxes on the right */
+aside section {
+  margin-bottom: 29px;
+  padding: 13px 10px 5px;
+  border: 1px solid #000;
+  box-shadow: inset 0 5px #5F74C7, inset 0 -5px #5F74C7;
+}
+
+aside h2 {
+  padding-bottom: 16px;
+}
+
+aside p {
+  margin: 0;
+  padding-bottom: 8px;
+  line-height: 16px;
+}
+
+aside .more {
+  margin-bottom: 16px;
+}
+
+aside ul {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+aside li {
+  margin-bottom: 11px;
+}
+
+aside a {
+  padding: 0 0 2px 19px;
+  color: #5468BE;
+  background: url(arrow.png) no-repeat left center;
+}
+
+aside a:hover {
+  color: #FFF;
+  background-color: #5F74C7;
+}
+
+/* donation pages */
+.btn {
+  background: #303E9F !important;
+  padding: 0.7em 1.2em !important;
+  border: none !important;
+  color: black !important;
+  border-radius: 4px;
+  font-weight: bold;
+}
+
+.colorize_hover {
+  filter: grayscale(100%);
+}
+
+.colorize_hover:hover {
+  filter: none;
+}
+
+.dntcrypto {
+  display: flex;
+  flex-direction: column;
+  flex-wrap: wrap;
+}
+
+.cryptocard {
+  display: flex;
+  margin-top: 16px;
+  margin-bottom: 16px;
+  align-items: center;
+}
+
+.cryptocard .cryptoaddress {
+  word-wrap: break-word;
+  font-family: monospace;
+  font-size: 16px;
+}
+.cryptocard .cryptocontent {
+  margin: 16px;
+}
+.cryptocard .crlogo {
+  height: 36px;
+  margin-bottom: 16px;
+}
+
+.copybtn {
+  margin-left: 4px;
+  height: 1em;
+  vertical-align: middle;
+  cursor: pointer;
+}
+
+.copybtn:hover {
+  opacity: 50%;
+}
+
+.cryptoqr {
+  width: 10em;
+}
+
+.dnt_row {
+  display: flex;
+  text-align: left;
+  flex-wrap: wrap;
+}
+
+.dnt_row > div {
+  margin-right: 3em;
+  margin-bottom: 3em;
+  width: 17em;
+}
+
+.dnt_cell_1 select,
+.dnt_cell_1 select:focus {
+  outline: none;
+  border: 1px solid #c2c2c2;
+  background-color: unset; /* <- let OS handle the background */
+/*   border-color: #c2c2c2; */
+/*   align-items: center; */
+}
+
+.dnt1-btn {
+  border: none;
+  background: none;
+  padding: 0;
+  cursor: pointer;
+}
+
+input[type="radio"] {
+  accent-color: #aaa;
+}
+
+.donate-box {
+/*   background: #f4f8ff; */
+/*   border: 1px solid #b7cde8; */
+  padding: 0em 0.4em;
+  border-radius: 4px;
+  display: inline-block;
+/*   font-family: Arial, Helvetica, sans-serif; */
+}
+
+.donate-row {
+  display: flex;
+  align-items: center;
+  gap: 0.4em;
+  margin-top: 0px;
+}
+
+.donate-select,
+.donate-select:focus {
+  outline: none !important;
+  border: 1px solid #c2c2c2;
+  border-radius: 3px;
+  background-color: unset; /* <- let OS handle the background */
+  padding: 4px 6px;
+  cursor: pointer;
+  max-width: 4.7em;
+  /*border-color: #c2c2c2; */
+  /*border-color: Highlight;*/ /* Use system highlight color */
+  /*color: inherit;*/      /* Use text color from input/desktop */
+  /*appearance: none;*/    /* Optional: removes arrow styling if needed */
+}
+
+.currency-symbol {
+  font-size: 104%;
+/*   font-weight: bold; */
+  padding-right: 0.1em;
+  padding-left: 0.4em;
+/*   color: #1b4f9c; */
+/*   min-width: 8px; */
+/*   text-align: right; */
+}
+
+.donate-amount,
+.donate-amount:focus {
+  outline: none !important;
+  border: 1px solid #c2c2c2;
+  border-radius: 3px;
+  padding: 4px 6px;
+  margin-right: 0.4em;
+  max-width: 2.9em;
+  -moz-appearance: textfield; /* Hides arrows in Firefox */
+}
+
+.cryptoaddress {
+  word-break: break-all;      /* breaks long strings */
+  overflow-wrap: anywhere;    /* modern, better wrapping */
+}

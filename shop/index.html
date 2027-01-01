@@ -1,0 +1,200 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <title>Store - Q4OS</title>
+  <meta name="description" content="Q4OS installation CDs and USB sticks, and a couple of things to wear and drink from. Every purchase supports Q4OS development." />
+  <meta charset="utf-8">
+
+  <link rel="stylesheet" type="text/css" href="../style/q4os.css" />
+  <link rel="stylesheet" type="text/css" href="../style/q4os-phone.css" media="(max-width: 899px)" />
+
+  <link rel="shortcut icon" type="image/png" href="../style/favicon.png"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+
+  <style type="text/css">
+  .shop_items {
+    display: flex;
+    flex-wrap: wrap;
+    text-align: left;
+    margin-top: 1.4em;
+  }
+  .shop_item {
+    width: 17em;
+    margin-right: 3em;
+    margin-bottom: 2.6em;
+    /* a column, so the price and the Buy button can be pushed to the bottom
+       of the tile - descriptions run to a different number of lines and the
+       buttons of one row would otherwise sit at different heights */
+    display: flex;
+    flex-direction: column;
+  }
+  .shop_item .shop_img {
+    height: 130px;
+    display: flex;
+    align-items: center;
+    margin-bottom: 0.6em;
+  }
+  .shop_item .shop_img img {
+    max-height: 130px;
+    max-width: 100%;
+  }
+  .shop_item .shop_name {
+    font-weight: bold;
+    margin-bottom: 0.3em;
+  }
+  .shop_item .shop_desc {
+    font-size: 88%;
+    text-align: left;
+    margin-bottom: 0.7em;
+  }
+  .shop_item .shop_price {
+    font-size: 115%;
+    /* takes up the slack left by a shorter description */
+    margin-top: auto;
+    margin-bottom: 0.7em;
+  }
+  .shop_item .shop_link,
+  .shop_item .shop_link:hover {
+    display: flex;
+    flex-direction: column;
+    /* fill the tile, which the row has stretched to its tallest member */
+    flex: 1;
+    color: inherit !important;
+    /* main a puts a dashed underline on every link in the page body,
+       which across a whole tile looks like a mistake */
+    border-bottom: none !important;
+    padding: 0 !important;
+  }
+  .shop_item .shop_link:hover .shop_name {
+    text-decoration: underline;
+  }
+  .shop_item .btn {
+    display: inline-block;
+    /* keep it button-sized, a flex item would stretch to the tile width */
+    align-self: flex-start;
+    text-decoration: none;
+    border-bottom: none !important;
+    /* site-wide .btn is black on #303E9F, which is barely readable */
+    color: #ffffff !important;
+  }
+  .shop_note {
+    font-size: 90%;
+  }
+  </style>
+
+</head>
+
+<body>
+<div class="sheet">
+
+<nav class="quick" aria-label="Short links">
+  <a href="../dnt_donate.html" title="Help us develop the perfect system for everyday use">Donate &hearts;</a> | <a href="https://www.q4os.org/forum/" title="Get community support you may need">Forum</a> | <a href="../blog.html" title="The official Q4OS blog and news">News</a> | <a href="../shop/" title="Q4OS e-shop">Shop</a> | <a href="../contact.html" title="About us, contact">About</a>
+</nav>
+
+<header>
+  <h1><span class="hidden_text">Q4OS</span></h1>
+  <nav class="tabs" aria-label="Main pages">
+    <a href="../index.html">Home</a>
+    <a href="../downloads1.html">Downloads</a>
+    <a href="../documents.html">Documents</a>
+    <a href="../business.html">Business</a>
+    <a href="../developer.html">Developers</a>
+  </nav>
+</header>
+
+<div class="page">
+<main>
+        <h1>Q4OS Store</h1>
+
+        <p>Installation media ready to boot, and a couple of things to wear and drink from. The store is run by <a href="../contact.html">Jupiter4</a>, the non-profit fund behind Q4OS, and every purchase supports Q4OS development :) Prices are in euros and exclude shipping, which is calculated at checkout from your delivery address.</p>
+
+        <h5>Installation media</h5>
+
+        <div class="shop_items">
+
+          <div class="shop_item">
+            <a class="shop_link" href="https://buy.stripe.com/4gMbIVdYMdPQ5uR6aS4Ni0f">
+              <div class="shop_img"><img src="images/cd.jpg" alt="Q4OS install CD" title="Q4OS install CD" /></div>
+              <div class="shop_name">Q4OS install CD</div>
+              <div class="shop_desc">Original bootable Q4OS installation CD. Choose your edition at checkout.</div>
+              <div class="shop_price">&euro;9.00</div>
+              <span class="btn">Buy</span>
+            </a>
+          </div>
+
+          <div class="shop_item">
+            <a class="shop_link" href="https://buy.stripe.com/5kQ3cp4oc9zAe1n8j04Ni0g">
+              <div class="shop_img"><img src="images/usb.jpg" alt="Q4OS install USB" title="Q4OS install USB" /></div>
+              <div class="shop_name">Q4OS install USB</div>
+              <div class="shop_desc">Bootable Q4OS installation USB stick, 32&nbsp;GB. Choose your edition at checkout.</div>
+              <div class="shop_price">&euro;16.00</div>
+              <span class="btn">Buy</span>
+            </a>
+          </div>
+
+          <div class="shop_item">
+            <a class="shop_link" href="https://buy.stripe.com/14A00dg6U7rs4qNeHo4Ni0h">
+              <div class="shop_img"><img src="images/microsd.jpg" alt="Q4OS Raspberry Pi micro-SD card" title="Q4OS Raspberry Pi micro-SD card" /></div>
+              <div class="shop_name">Q4OS RPI micro-SD card</div>
+              <div class="shop_desc">Micro-SD card for Raspberry&nbsp;Pi&nbsp;2 and Pi&nbsp;3, 32&nbsp;GB, with Q4OS RPI preinstalled and ready to boot.</div>
+              <div class="shop_price">&euro;18.80</div>
+              <span class="btn">Buy</span>
+            </a>
+          </div>
+
+          <div class="shop_item">
+            <a class="shop_link" href="https://buy.stripe.com/dRmeV79Iw9zA0ax7eW4Ni0i">
+              <div class="shop_img"><img src="images/sdcard.jpg" alt="Q4OS Raspberry Pi SD card" title="Q4OS Raspberry Pi SD card" /></div>
+              <div class="shop_name">Q4OS RPI SD card</div>
+              <div class="shop_desc">Full-size SD card for Raspberry&nbsp;Pi, 16&nbsp;GB, with Q4OS RPI preinstalled and ready to boot.</div>
+              <div class="shop_price">&euro;18.60</div>
+              <span class="btn">Buy</span>
+            </a>
+          </div>
+
+        </div>
+
+        <h5>Merchandise</h5>
+
+        <div class="shop_items">
+
+          <div class="shop_item">
+            <a class="shop_link" href="https://buy.stripe.com/5kQ4gt6wk7rs1eB6aS4Ni0j">
+              <div class="shop_img"><img src="images/tshirt.png" alt="Q4OS t-shirt" title="Q4OS t-shirt" /></div>
+              <div class="shop_name">Q4OS t-shirt</div>
+              <div class="shop_desc">Get a t-shirt and support Q4OS :) Choose your size and colour at checkout.</div>
+              <div class="shop_price">&euro;27.00</div>
+              <span class="btn">Buy</span>
+            </a>
+          </div>
+
+          <div class="shop_item">
+            <a class="shop_link" href="https://buy.stripe.com/eVq9AN6wkbHI7CZ6aS4Ni0k">
+              <div class="shop_img"><img src="images/cup.png" alt="Q4OS cup" title="Q4OS cup" /></div>
+              <div class="shop_name">Q4OS cup</div>
+              <div class="shop_desc">Get a cup and support Q4OS :)</div>
+              <div class="shop_price">&euro;28.00</div>
+              <span class="btn">Buy</span>
+            </a>
+          </div>
+
+        </div>
+
+        <h5>Ordering, delivery and returns</h5>
+        <p class="shop_note">Checkout is handled by Stripe, which accepts bank cards as well as Apple&nbsp;Pay and Google&nbsp;Pay. Your card details are entered on Stripe's own pages and never reach our server. Shipping is added at checkout based on where the parcel is going.<br>
+        Questions about an order, a different media edition, a t-shirt size or a return? Write to <a href="mailto:sales@q4os.org">sales@q4os.org</a> and we will get back to you.</p>
+
+        <p class="shop_note">Prefer to support Q4OS without buying anything? The <a href="../dnt_donate.html" title="Help us develop the perfect system for everyday use">donation page</a> takes cards, PayPal, Patreon, Liberapay and cryptocurrencies.</p>
+
+</main>
+</div>
+
+<footer>
+  <a href="../contact.html">copyright &copy; 2026 Jupiter4 endowment fund</a>
+</footer>
+
+</div>
+<div><script type="text/javascript" src="../ads.js"></script></div>
+</body>
+</html>
